@@ -17,6 +17,10 @@ function loadD() {
   D.realEstate = D.realEstate || INIT_REALESTATE.slice();
   D.customAccts = D.customAccts || [];
   D.seq = D.seq || 0;
+  // 2026-12: 7月分 自宅駐車場を 地代家賃(33%) → 車両費(99%) へ (data.js と同一内容に揃える)
+  D.journals.forEach(j => {
+    if (j.dt === '2026-07-01' && j.dr == 516 && j.amt === 13310) { j.dr = 521; j.desc = '自宅駐車場(7月分·業務車両)'; }
+  });
   const saved = SET;
   SET = Object.assign({}, DEF_SET, saved);
   // 入れ子の設定は項目単位でマージ (data.js に新しく追加した按分率などを反映)
