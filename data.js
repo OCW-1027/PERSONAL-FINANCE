@@ -6,7 +6,7 @@
 // ---------- データ版数 (更新のたびに +1) ----------
 // このバージョンが localStorage の保存値より新しいと、
 // アプリ起動時に「新しいデータがあります」と案内します。
-const DATA_VER = 20261210;   // yyyymmdd
+const DATA_VER = 20261211;   // yyyymmdd
 
 // ---------- 勘定科目マスタ (日本 個人事業 標準) ----------
 // k: 区分 A=資産 L=負債 C=資本 R=収益 E=費用
@@ -479,6 +479,10 @@ const INIT_JOURNALS = [
   {id:1193,dt:"2026-11-20",dr:505,cr:250,amt:1450,desc:"Google AI Plus 月額(Google One)",vendor:"Google",tax:"課10",inc:"BIZ"},
   {id:1194,dt:"2026-11-27",dr:505,cr:250,amt:35718,desc:"Claude 月額($220·カード請求額)",vendor:"Anthropic",tax:"課10",inc:"BIZ"},
   {id:1195,dt:"2026-12-08",dr:505,cr:250,amt:3715,desc:"ChatGPT Pro 追加購読(Google Play)",vendor:"Google",tax:"課10",inc:"BIZ"},
+  {id:1196,dt:"2026-12-04",dr:518,cr:250,amt:2220,desc:"外部ミーティング(飲食)",vendor:"香港飯店 上野店",tax:"課10",inc:"BIZ"},
+  {id:1197,dt:"2026-12-06",dr:510,cr:250,amt:20768,desc:"備品購入",vendor:"ロピア(物販店)",tax:"課8/10",inc:"BIZ"},
+  {id:1198,dt:"2026-12-07",dr:518,cr:250,amt:5577,desc:"外部ミーティング(飲食)",vendor:"ごっつい 新橋烏森店",tax:"課10",inc:"BIZ"},
+  {id:1199,dt:"2026-12-07",dr:518,cr:250,amt:26664,desc:"外部ミーティング(飲食)",vendor:"BEEF×CRAFTSMAN",tax:"課10",inc:"BIZ"},
 ];
 const INIT_TEMPLATES = [];
 const INIT_ASSETS = [];
