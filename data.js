@@ -6,7 +6,7 @@
 // ---------- データ版数 (更新のたびに +1) ----------
 // このバージョンが localStorage の保存値より新しいと、
 // アプリ起動時に「新しいデータがあります」と案内します。
-const DATA_VER = 20261202;   // yyyymmdd
+const DATA_VER = 20261210;   // yyyymmdd
 
 // ---------- 勘定科目マスタ (日本 個人事業 標準) ----------
 // k: 区分 A=資産 L=負債 C=資本 R=収益 E=費用
@@ -475,6 +475,10 @@ const INIT_JOURNALS = [
   {id:1189,dt:"2026-11-29",dr:504,cr:250,amt:12900,desc:"ソウル出張 空港駐車料",vendor:"駐車場",tax:"課10",inc:"BIZ"},
   {id:1190,dt:"2026-11-30",dr:505,cr:250,amt:3732,desc:"出張 海外ローミング料金",vendor:"通信会社",tax:"免税",inc:"BIZ"},
   {id:1191,dt:"2026-11-30",dr:111,cr:401,amt:850000,desc:"業務委託料(11月分)",vendor:"チョンホICT",tax:"免税",inc:"BIZ"},
+  {id:1192,dt:"2026-11-17",dr:505,cr:250,amt:2860,desc:"ChatGPT Plus 月額(Google Play)",vendor:"Google",tax:"課10",inc:"BIZ"},
+  {id:1193,dt:"2026-11-20",dr:505,cr:250,amt:1450,desc:"Google AI Plus 月額(Google One)",vendor:"Google",tax:"課10",inc:"BIZ"},
+  {id:1194,dt:"2026-11-27",dr:505,cr:250,amt:35718,desc:"Claude 月額($220·カード請求額)",vendor:"Anthropic",tax:"課10",inc:"BIZ"},
+  {id:1195,dt:"2026-12-08",dr:505,cr:250,amt:3715,desc:"ChatGPT Pro 追加購読(Google Play)",vendor:"Google",tax:"課10",inc:"BIZ"},
 ];
 const INIT_TEMPLATES = [];
 const INIT_ASSETS = [];
