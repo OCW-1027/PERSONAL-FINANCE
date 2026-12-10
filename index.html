@@ -2,39 +2,89 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PFS — Personal Finance System</title>
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1f3a5f">
+<meta name="theme-color" content="#16294a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PFS">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
+<!-- アイコン (line icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.6"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.6"/><rect x="3" y="15" width="7.5" height="6" rx="1.6"/></symbol>
+    <symbol id="i-slip" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-jrn" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".9"/><circle cx="4" cy="12" r=".9"/><circle cx="4" cy="18" r=".9"/></symbol>
+    <symbol id="i-gl" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+    <symbol id="i-fs" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 17v-3M12 17v-6M16 17v-2"/></symbol>
+    <symbol id="i-re" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></symbol>
+    <symbol id="i-tax" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/><path d="M12 11v5M9.8 13.5 12 11l2.2 2.5"/></symbol>
+    <symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
+  </defs>
+</svg>
+
+<!-- PC: サイドナビ -->
 <nav class="nav">
   <div class="logo"><b>PFS</b><small>Personal Finance System</small><em>개인사업 재무관리</em></div>
-  <button id="langBtn" class="langbtn" onclick="toggleLang()" title="日本語 / 한국어">🌐 <span>日本語</span><i>JA</i></button>
-  <a href="#dash" data-p="dash" onclick="go('dash')" title="ダッシュボード">📊 <span>ダッシュボード</span></a>
-  <a href="#slip" data-p="slip" onclick="go('slip')" title="伝票処理">📝 <span>伝票処理</span></a>
-  <a href="#jrn"  data-p="jrn"  onclick="go('jrn')"  title="伝票照会">📋 <span>伝票照会</span></a>
-  <a href="#gl"   data-p="gl"   onclick="go('gl')"   title="総勘定元帳">📒 <span>総勘定元帳</span></a>
-  <a href="#fs"   data-p="fs"   onclick="go('fs')"   title="決算書">📑 <span>決算書</span></a>
-  <a href="#re"   data-p="re"   onclick="go('re')"   title="不動産">🏠 <span>不動産</span></a>
-  <a href="#tax"  data-p="tax"  onclick="go('tax')"  title="税額シミュ">🧮 <span>税額シミュ</span></a>
-  <a href="#sync" data-p="sync" onclick="go('sync')" title="同期">☁️ <span>同期</span></a>
-  <a href="#set"  data-p="set"  onclick="go('set')"  title="設定">⚙️ <span>設定</span></a>
-  <button id="installBtn" class="install" style="display:none" onclick="installApp()">⬇ <span>Install</span></button>
+  <a href="#dash" data-p="dash" onclick="go('dash')"><svg class="ic"><use href="#i-dash"/></svg><span>ダッシュボード</span></a>
+  <a href="#slip" data-p="slip" onclick="go('slip')"><svg class="ic"><use href="#i-slip"/></svg><span>伝票処理</span></a>
+  <a href="#jrn"  data-p="jrn"  onclick="go('jrn')"><svg class="ic"><use href="#i-jrn"/></svg><span>伝票照会</span></a>
+  <a href="#gl"   data-p="gl"   onclick="go('gl')"><svg class="ic"><use href="#i-gl"/></svg><span>総勘定元帳</span></a>
+  <a href="#fs"   data-p="fs"   onclick="go('fs')"><svg class="ic"><use href="#i-fs"/></svg><span>決算書</span></a>
+  <a href="#re"   data-p="re"   onclick="go('re')"><svg class="ic"><use href="#i-re"/></svg><span>不動産</span></a>
+  <a href="#tax"  data-p="tax"  onclick="go('tax')"><svg class="ic"><use href="#i-tax"/></svg><span>税額シミュ</span></a>
+  <a href="#sync" data-p="sync" onclick="go('sync')"><svg class="ic"><use href="#i-sync"/></svg><span>同期</span></a>
+  <a href="#set"  data-p="set"  onclick="go('set')"><svg class="ic"><use href="#i-set"/></svg><span>設定</span></a>
+  <div class="nav-foot">
+    <button id="langBtn" class="langbtn" onclick="toggleLang()"><svg class="ic"><use href="#i-globe"/></svg><span>日本語</span></button>
+    <button id="installBtn" class="install" style="display:none" onclick="installApp()"><svg class="ic"><use href="#i-dl"/></svg><span>Install</span></button>
+  </div>
 </nav>
+
+<!-- モバイル: 上部バー -->
+<header class="mtop">
+  <div class="mtop-brand"><b>PFS</b><span id="mTitle"></span></div>
+  <button id="langBtnM" class="mtop-btn" onclick="toggleLang()"><svg class="ic"><use href="#i-globe"/></svg><i>JA</i></button>
+</header>
+
 <main id="v" class="main"></main>
+
+<!-- モバイル: 下部タブ -->
+<nav class="tabbar">
+  <a data-p="dash" onclick="go('dash')"><svg class="ic"><use href="#i-dash"/></svg><span data-t="tbHome">ホーム</span></a>
+  <a data-p="jrn"  onclick="go('jrn')"><svg class="ic"><use href="#i-jrn"/></svg><span data-t="tbJrn">照会</span></a>
+  <a data-p="slip" class="fab" onclick="go('slip')"><i><svg class="ic"><use href="#i-slip"/></svg></i><span data-t="tbSlip">入力</span></a>
+  <a data-p="fs"   onclick="go('fs')"><svg class="ic"><use href="#i-fs"/></svg><span data-t="tbFs">決算書</span></a>
+  <a data-p="more" onclick="toggleMore()"><svg class="ic"><use href="#i-more"/></svg><span data-t="more">その他</span></a>
+</nav>
+<div class="sheet-bg" onclick="toggleMore(false)"></div>
+<div class="sheet" role="dialog">
+  <div class="sheet-grip"></div>
+  <div class="sheet-grid">
+    <a data-p="gl"   onclick="go('gl')"><svg class="ic"><use href="#i-gl"/></svg><span data-t="gl">総勘定元帳</span></a>
+    <a data-p="re"   onclick="go('re')"><svg class="ic"><use href="#i-re"/></svg><span data-t="re">不動産</span></a>
+    <a data-p="tax"  onclick="go('tax')"><svg class="ic"><use href="#i-tax"/></svg><span data-t="tax">税額シミュ</span></a>
+    <a data-p="sync" onclick="go('sync')"><svg class="ic"><use href="#i-sync"/></svg><span data-t="sync">同期</span></a>
+    <a data-p="set"  onclick="go('set')"><svg class="ic"><use href="#i-set"/></svg><span data-t="set">設定</span></a>
+    <a onclick="toggleMore(false);toggleLang()"><svg class="ic"><use href="#i-globe"/></svg><span data-t="langBtn">한국어</span></a>
+  </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<script src="lang.js?v=28"></script>
-<script src="safe.js?v=28"></script>
-<script src="firebase.js?v=28"></script>
-<script src="data.js?v=28"></script>
-<script src="app.js?v=28"></script>
+<script src="lang.js?v=29"></script>
+<script src="safe.js?v=29"></script>
+<script src="firebase.js?v=29"></script>
+<script src="data.js?v=29"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>

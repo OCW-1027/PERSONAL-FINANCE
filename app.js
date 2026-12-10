@@ -242,9 +242,16 @@ function calcTax() {
 }
 
 // ---------- ナビ ----------
+const MORE_PAGES = ['gl', 're', 'tax', 'sync', 'set'];
+let CUR_PAGE = '';
 function go(p) {
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.p === p));
-  location.hash = p;
+  CUR_PAGE = p;
+  document.querySelectorAll('.nav a, .tabbar a, .sheet-grid a').forEach(a =>
+    a.classList.toggle('on', a.dataset.p === p || (a.dataset.p === 'more' && MORE_PAGES.includes(p))));
+  const mt = document.getElementById('mTitle'); if (mt) mt.textContent = T(p);
+  toggleMore(false);
+  if (location.hash !== '#' + p) location.hash = p;
+  window.scrollTo(0, 0);
   const f = { dash: rDash, slip: rSlip, jrn: rJrn, gl: rGL, fs: rFS, re: rRE, tax: rTax, sync: rSync, set: rSet }[p];
   if (f) f();
 }
@@ -775,7 +782,7 @@ let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault(); deferredPrompt = e;
   const b = document.getElementById('installBtn');
-  if (b) b.style.display = 'inline-block';
+  if (b) b.style.display = 'flex';
 });
 function installApp() {
   if (!deferredPrompt) return;
@@ -791,7 +798,7 @@ if ('serviceWorker' in navigator) {
 
 window.addEventListener('hashchange', () => {
   const p = (location.hash || '#dash').slice(1);
-  if (p) go(p);
+  if (p && p !== CUR_PAGE) go(p);
 });
 window.addEventListener('DOMContentLoaded', () => {
   if (typeof initLang === 'function') initLang();
@@ -850,7 +857,16 @@ function applyNavLabels() {
     + '<em>' + T('appSub2') + '</em>';
   document.title = T('appTitle') + ' — ' + T('appSub2');
   const lb = document.getElementById('langBtn');
-  if (lb) { lb.innerHTML = '🌐 <span>' + T('langBtn') + '</span><i>' + T('langBtnShort') + '</i>'; lb.title = T('setLang'); }
+  if (lb) { const sp = lb.querySelector('span'); if (sp) sp.textContent = T('langBtn'); lb.title = T('setLang'); }
+  const lm = document.getElementById('langBtnM');
+  if (lm) { const i = lm.querySelector('i'); if (i) i.textContent = T('langBtnShort'); lm.title = T('setLang'); }
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T(el.dataset.t); });
+  const cur = (location.hash || '#dash').slice(1), mt = document.getElementById('mTitle');
+  if (mt) mt.textContent = T(cur) || '';
+}
+function toggleMore(force) {
+  const on = typeof force === 'boolean' ? force : !document.body.classList.contains('more-open');
+  document.body.classList.toggle('more-open', on);
 }
 
 // ---------- データ保護 UI ----------
