@@ -6,7 +6,7 @@
 // ---------- データ版数 (更新のたびに +1) ----------
 // このバージョンが localStorage の保存値より新しいと、
 // アプリ起動時に「新しいデータがあります」と案内します。
-const DATA_VER = 20261224;   // yyyymmdd
+const DATA_VER = 20261225;   // yyyymmdd
 
 // ---------- 勘定科目マスタ (日本 個人事業 標準) ----------
 // k: 区分 A=資産 L=負債 C=資本 R=収益 E=費用
@@ -501,6 +501,8 @@ const INIT_JOURNALS = [
   {id:1215,dt:"2026-12-24",dr:503,cr:250,amt:3540,desc:"ガス料金(自宅·12月分)",vendor:"京和ガス",tax:"課10",inc:"BIZ"},
   {id:1216,dt:"2026-12-28",dr:504,cr:250,amt:59650,desc:"長崎出張 航空券(羽田→長崎)",vendor:"JAL(日本航空)",tax:"課10",inc:"BIZ"},
   {id:1217,dt:"2026-12-31",dr:120,cr:401,amt:850000,desc:"業務委託料(12月分) 未収 ※入金は1月予定",vendor:"チョンホICT",tax:"免税",inc:"BIZ"},
+  {id:1218,dt:"2026-12-18",dr:505,cr:250,amt:16800,desc:"ChatGPT Pro 月額(Google Play)",vendor:"Google",tax:"課10",inc:"BIZ"},
+  {id:1219,dt:"2026-12-20",dr:505,cr:250,amt:1450,desc:"Google AI Plus 月額(Google One)",vendor:"Google",tax:"課10",inc:"BIZ"},
 ];
 const INIT_TEMPLATES = [];
 const INIT_ASSETS = [];
