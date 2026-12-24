@@ -6,7 +6,7 @@
 // ---------- データ版数 (更新のたびに +1) ----------
 // このバージョンが localStorage の保存値より新しいと、
 // アプリ起動時に「新しいデータがあります」と案内します。
-const DATA_VER = 20261211;   // yyyymmdd
+const DATA_VER = 20261224;   // yyyymmdd
 
 // ---------- 勘定科目マスタ (日本 個人事業 標準) ----------
 // k: 区分 A=資産 L=負債 C=資本 R=収益 E=費用
@@ -483,6 +483,24 @@ const INIT_JOURNALS = [
   {id:1197,dt:"2026-12-06",dr:510,cr:250,amt:20768,desc:"備品購入",vendor:"ロピア(物販店)",tax:"課8/10",inc:"BIZ"},
   {id:1198,dt:"2026-12-07",dr:518,cr:250,amt:5577,desc:"外部ミーティング(飲食)",vendor:"ごっつい 新橋烏森店",tax:"課10",inc:"BIZ"},
   {id:1199,dt:"2026-12-07",dr:518,cr:250,amt:26664,desc:"外部ミーティング(飲食)",vendor:"BEEF×CRAFTSMAN",tax:"課10",inc:"BIZ"},
+  {id:1200,dt:"2026-12-01",dr:516,cr:250,amt:112665,desc:"自宅家賃(12月分·在宅事務所)",vendor:"賃貸人",tax:"不課税",inc:"BIZ"},
+  {id:1201,dt:"2026-12-01",dr:504,cr:250,amt:10000,desc:"交通ICカードチャージ",vendor:"JR東日本",tax:"不課税",inc:"BIZ"},
+  {id:1202,dt:"2026-12-02",dr:503,cr:250,amt:4921,desc:"上下水道料金(自宅·10~12月分)",vendor:"流山市上下水道局",tax:"課10",inc:"BIZ"},
+  {id:1203,dt:"2026-12-07",dr:504,cr:250,amt:6440,desc:"外勤 高速道路料金",vendor:"高速道路(ETC)",tax:"課10",inc:"BIZ"},
+  {id:1204,dt:"2026-12-07",dr:504,cr:250,amt:4170,desc:"外勤 駐車料(3か所)",vendor:"駐車場",tax:"課10",inc:"BIZ"},
+  {id:1205,dt:"2026-12-07",dr:504,cr:250,amt:3872,desc:"外勤 ガソリン代",vendor:"ガソリンスタンド",tax:"課10",inc:"BIZ"},
+  {id:1206,dt:"2026-12-08",dr:504,cr:250,amt:10000,desc:"交通ICカードチャージ",vendor:"JR東日本",tax:"不課税",inc:"BIZ"},
+  {id:1207,dt:"2026-12-15",dr:504,cr:250,amt:10000,desc:"交通ICカードチャージ",vendor:"JR東日本",tax:"不課税",inc:"BIZ"},
+  {id:1208,dt:"2026-12-15",dr:518,cr:250,amt:4800,desc:"業務ミーティング(飲食)",vendor:"アンティキサポーリ スーペルバッコ",tax:"課10",inc:"BIZ"},
+  {id:1209,dt:"2026-12-17",dr:504,cr:250,amt:990,desc:"外勤 高速道路料金",vendor:"高速道路(ETC)",tax:"課10",inc:"BIZ"},
+  {id:1210,dt:"2026-12-17",dr:504,cr:250,amt:6050,desc:"外勤 駐車料(2か所)",vendor:"駐車場",tax:"課10",inc:"BIZ"},
+  {id:1211,dt:"2026-12-19",dr:507,cr:250,amt:24680,desc:"業務ゴルフコンペ 参加費",vendor:"市原ゴルフクラブ",tax:"課10",inc:"BIZ"},
+  {id:1212,dt:"2026-12-21",dr:503,cr:250,amt:11168,desc:"電気料金(自宅·12月分)",vendor:"九電ネクスト",tax:"課10",inc:"BIZ"},
+  {id:1213,dt:"2026-12-21",dr:518,cr:250,amt:9550,desc:"業務ミーティング(飲食)",vendor:"SOOKDAL 新橋店",tax:"課10",inc:"BIZ"},
+  {id:1214,dt:"2026-12-23",dr:504,cr:250,amt:10000,desc:"交通ICカードチャージ",vendor:"JR東日本",tax:"不課税",inc:"BIZ"},
+  {id:1215,dt:"2026-12-24",dr:503,cr:250,amt:3540,desc:"ガス料金(自宅·12月分)",vendor:"京和ガス",tax:"課10",inc:"BIZ"},
+  {id:1216,dt:"2026-12-28",dr:504,cr:250,amt:59650,desc:"長崎出張 航空券(羽田→長崎)",vendor:"JAL(日本航空)",tax:"課10",inc:"BIZ"},
+  {id:1217,dt:"2026-12-31",dr:120,cr:401,amt:850000,desc:"業務委託料(12月分) 未収 ※入金は1月予定",vendor:"チョンホICT",tax:"免税",inc:"BIZ"},
 ];
 const INIT_TEMPLATES = [];
 const INIT_ASSETS = [];
